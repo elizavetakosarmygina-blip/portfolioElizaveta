@@ -675,7 +675,8 @@
       </div>
     </div>
   </section>
-<div style="width: 100%; display: flex; justify-content: center; margin-top: 14px; margin-bottom: 34px; position: relative; z-index: 9;">
+<div id="letter-box" style="width: 100%; display: none; justify-content: center; margin-top: 14px; margin-bottom: 34px; position: relative; z-index: 9;">
+
 
   <div data-smart="письмо" data-fit="cover" style="width: 190px; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: rgba(255, 255, 255, 0.16); border: 1.5px solid rgba(255, 255, 255, 0.55); box-shadow: 0 10px 28px rgba(35, 42, 28, 0.42); cursor: pointer;"></div>
 </div>
@@ -793,6 +794,17 @@
   function closeLightbox() {
     document.getElementById('lightbox').classList.remove('open');
   }
+</script>
+<script>
+  (function() {
+    const box = document.getElementById('letter-box');
+    if (!box) return;
+    ['jpg', 'png', 'jpeg', 'webp'].forEach(ext => {
+      const img = new Image();
+      img.onload = () => { box.style.display = 'flex'; };
+      img.src = encodeURI('письмо.' + ext);
+    });
+  })();
 </script>
 
 </body>
